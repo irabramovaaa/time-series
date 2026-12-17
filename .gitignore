@@ -1,0 +1,44 @@
+# окружения python
+.venv/
+.venv_backup/
+venv/
+
+# кеш и созданные файлы python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# jupyter
+.ipynb_checkpoints/
+
+# локальные настройки и секреты
+.env
+.env.*
+!.env.example
+
+# файлы редакторов и операционных систем
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*~
+
+# журналы и временные файлы
+*.log
+*.tmp
+
+# новые внешние наборы и сырые данные не добавляются в Git
+data/external/
+data/raw/
+
+analysis.db
+data/incoming/
+data/processed/
+
+# локальная среда и рабочие заметки
+.python-runtime/
+project_summary.md
