@@ -30,13 +30,15 @@ sudo systemctl is-active time-series-anomaly-detection.service
 
 ## Amvera
 
+Приложение опубликовано: [открыть сайт](https://time-series-irabramovaa.mia0.amvera.tech/). Проверено 17 декабря 2026 года: главная страница и `/history` отвечают HTTP 200.
+
 В корне находится `amvera.yml`: Python 3.11, зависимости из `requirements.txt`, запуск через Gunicorn на порту 5000. Команда запуска задаёт `APP_DATA_DIR=/data`, поэтому база сохраняется в `/data/analysis.db`, а папки пакетной обработки — в `/data/incoming` и `/data/processed`. Постоянное хранилище подключается в `/data`.
 
 Локально без этой переменной пути прежние: `app/analysis.db` и `data/`. Существующая локальная история автоматически на хостинг не переносится.
 
-После проверки и отправки файлов в GitHub:
+При повторном развёртывании:
 
-1. В приложении `time-series` подключите репозиторий и нужную ветку
+1. В приложении `time-series` подключите `irabramovaaa/time-series`, ветку `main`
 2. Убедитесь, что используется конфигурация `amvera.yml`, и запустите сборку
 3. Проверьте логи сборки и запуска, затем откройте адрес приложения
 4. Загрузите `data/demo/mixed.csv`, откройте результат из истории
@@ -44,4 +46,8 @@ sudo systemctl is-active time-series-anomaly-detection.service
 
 Amvera запускает веб-приложение; расписание из Debian сюда автоматически не переносится. Проверенные CRON и systemd остаются отдельной частью развёртывания на Debian.
 
-Настройка подготовлена локально, запуск на Amvera пока не проверен. Формат конфигурации: [документация Amvera](https://docs.amvera.ru/applications/environments/python-pip.html).
+При первой сборке внутреннее зеркало пакетов Amvera вернуло HTTP 403 при скачивании NumPy. В `requirements.txt` явно указан официальный индекс `https://pypi.org/simple`.
+
+Сохранность истории после перезапуска отдельно не подтверждена: на момент проверки история на сайте была пустой.
+
+Формат конфигурации: [документация Amvera](https://docs.amvera.ru/applications/environments/python-pip.html).
